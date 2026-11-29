@@ -25,17 +25,32 @@ Selain melakukan pelacakan cahaya, sistem ini juga dilengkapi sensor INA219 untu
 
 ## 🛠️ Komponen Hardware
 
-| Komponen | Fungsi |
-|---|---|
-| ESP32 DevKit | Mikrokontroler utama |
-| Solar Panel 5V 220mA 1.1W | Mengubah energi cahaya menjadi energi listrik |
-| 4× LDR | Mendeteksi intensitas cahaya |
-| INA219 | Mengukur tegangan dan arus |
-| 2× Stepper Motor 28BYJ-48 | Menggerakkan panel surya |
-| 2× ULN2003 Driver | Mengendalikan motor stepper |
-| LCD 16×2 I2C | Menampilkan informasi sistem |
-| Push Button | Kontrol manual |
-| 18650 Battery Shield / UPS | Modul catu daya |
+### Komponen Utama
+
+| No. | Komponen | Spesifikasi / Varian | Jumlah | Fungsi |
+|---|---|---|---|---|
+| 1 | Mikrokontroler | ESP32 DevKit (Built-in Wi-Fi) | 1 unit | Pusat kendali sistem untuk membaca sensor, mengontrol motor, dan mengirimkan data telemetri. |
+| 2 | Panel Surya (PV) | Taffware Polycrystalline (5V, 220mA, 1.1W) | 1 unit | Menangkap radiasi matahari dan mengubahnya menjadi energi listrik. |
+| 3 | Motor Penggerak | Stepper Motor 28BYJ-48 (5V) + Driver ULN2003 | 2 unit | Menggerakkan orientasi panel surya secara horizontal dan vertikal (dual-axis). |
+| 4 | Sensor Cahaya | Modul LDR KY-018 | 4 unit | Mendeteksi intensitas cahaya dari empat arah sebagai dasar perhitungan posisi panel surya. |
+| 5 | Tombol Kontrol | Push Button R13-507 (16 mm) | 1 unit | Memberikan kontrol fisik untuk mengaktifkan atau menghentikan mode light tracker. |
+| 6 | Modul Tampilan | LCD 16×2 dengan Modul I2C | 1 unit | Menampilkan status sistem, pembacaan sensor, dan informasi posisi panel secara langsung. |
+| 7 | Baterai | Baterai Li-ion 18650 (3.7V–4.2V) | 2 unit | Menyimpan energi listrik sebagai sumber daya sistem. |
+| 8 | Tempat Baterai | Holder Baterai 18650 Slot 2 (Paralel) | 1 unit | Menempatkan dan menghubungkan dua baterai 18650 secara paralel. |
+| 9 | Media Perakitan | Full Size Breadboard (830 Tie Points) | 1 unit | Media untuk merakit, menghubungkan, dan menguji rangkaian elektronik. |
+
+### Komponen Pendukung
+
+| No. | Komponen | Spesifikasi / Varian | Jumlah | Fungsi |
+|---|---|---|---|---|
+| 1 | Kabel Jumper | Male-to-Male, Male-to-Female, Female-to-Female | Secukupnya | Menghubungkan jalur daya dan data antar-pin komponen elektronik. |
+| 2 | Sensor Arus dan Tegangan | Modul INA219 (I2C Interface) | 1 unit | Mengukur tegangan, arus, dan daya listrik yang dihasilkan panel surya untuk pemantauan melalui dashboard. |
+
+**Catatan:**
+- Dua motor stepper digunakan untuk sistem pergerakan panel surya dua sumbu (horizontal dan vertikal).
+- Setiap motor stepper menggunakan driver ULN2003.
+- Empat modul LDR KY-018 ditempatkan pada empat arah untuk mendeteksi perbedaan intensitas cahaya.
+- Modul INA219 digunakan untuk memantau parameter kelistrikan panel surya melalui komunikasi I2C.
 
 ## 💻 Teknologi yang Digunakan
 
