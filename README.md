@@ -1,6 +1,6 @@
 # ☀️ HELIOTROPS – Smart Solar Light Tracker
 
-**Sistem pelacak cahaya matahari berbasis Internet of Things (IoT) menggunakan ESP32 untuk mengoptimalkan posisi panel surya berdasarkan intensitas cahaya.**
+**Sistem Pelacak Cahaya Surya Otomatis Dual-Axis (Azimuth & Elevasi) & Monitoring Real-Time.**
 
 ## 📌 Tentang Proyek
 
